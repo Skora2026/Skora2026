@@ -1,300 +1,163 @@
-import { Calendar, Layers, Activity, Code, Cloud, LayoutTemplate, Smartphone, ArrowRight, Star, Quote, Hexagon, Triangle, CircleDot } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  Calendar,
+  CircleDot,
+  Cloud,
+  Code,
+  Hexagon,
+  Layers,
+  LayoutTemplate,
+  Quote,
+  Smartphone,
+  Star,
+  Triangle,
+} from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-// --- Bulletproof SVG Icons for Social Media ---
-// (Kept for the footer/social links, but removed from bouncing around the Hero)
-const FacebookIcon = ({ size }) => (<svg width={size} height={size} fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/></svg>);
-const InstagramIcon = ({ size }) => (<svg width={size} height={size} fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>);
-const TwitterIcon = ({ size }) => (<svg width={size} height={size} fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>);
-const LinkedinIcon = ({ size }) => (<svg width={size} height={size} fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>);
-
-// --- NEW: Professional Sprinto-Style Enterprise Background ---
-const EnterpriseBackground = () => {
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden bg-[#f1f5f9]">
-      {/* 1. Base Gradient - Not too light, not too dark */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]"></div>
-      
-      {/* 2. Structured Architectural Grid */}
-      <div 
-        className="absolute inset-0 opacity-[0.4]" 
-        style={{ 
-          backgroundImage: 'linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px)', 
-          backgroundSize: '64px 64px' 
-        }}
-      ></div>
-
-      {/* 3. Smooth, Slow-moving Tech Orbs (Simulating data nodes) */}
-      <motion.div 
-        animate={{ x: [-50, 150, -50], y: [-50, 100, -50] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute top-[20%] left-[15%] w-96 h-96 bg-blue-500/10 rounded-full blur-[80px]"
-      />
-      <motion.div 
-        animate={{ x: [50, -100, 50], y: [100, -50, 100] }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute bottom-[20%] right-[15%] w-96 h-96 bg-cyan-500/10 rounded-full blur-[80px]"
-      />
-
-      {/* 4. Animated Data Lines (SVG connecting network) */}
-      <div className="absolute inset-0 opacity-30 pointer-events-none">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <motion.line 
-            x1="0" y1="256" x2="100%" y2="256" 
-            stroke="#94a3b8" strokeWidth="1"
-            initial={{ strokeDasharray: "200 1000", strokeDashoffset: 1200 }}
-            animate={{ strokeDashoffset: 0 }}
-            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.line 
-            x1="384" y1="0" x2="384" y2="100%" 
-            stroke="#94a3b8" strokeWidth="1"
-            initial={{ strokeDasharray: "150 1200", strokeDashoffset: -1200 }}
-            animate={{ strokeDashoffset: 0 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.line 
-            x1="0" y1="640" x2="100%" y2="640" 
-            stroke="#94a3b8" strokeWidth="1"
-            initial={{ strokeDasharray: "300 1500", strokeDashoffset: 1800 }}
-            animate={{ strokeDashoffset: 0 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          />
-        </svg>
-      </div>
-
-      {/* Mask to fade out the grid at the bottom smoothly into the next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#eaf4fe] to-transparent z-10"></div>
-    </div>
-  );
+const socialIcons = {
+  facebook: <path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4C0 23.4.6 24 1.3 24h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1V7l-1.9.1c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0Z" />,
+  instagram: <path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.3-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12c0-3.2 0-3.6.1-4.8.1-3.3 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z" />,
+  x: <path d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3H8l4.7 6.2 5.5-6.2Zm-1.2 17.5h1.8L7.1 4.1H5.1L17 19.8Z" />,
+  linkedin: <path d="M19 0H5C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5ZM8 19H5V8h3v11ZM6.5 6.7c-1 0-1.8-.8-1.8-1.8s.8-1.8 1.8-1.8 1.8.8 1.8 1.8-.8 1.8-1.8 1.8ZM20 19h-3v-5.6c0-3.4-4-3.1-4 0V19h-3V8h3v1.8c1.4-2.6 7-2.8 7 2.5V19Z" />,
 };
 
-// --- Data Objects ---
+/* Navy hero with a living connected-node field. */
+const EnterpriseBackground = () => (
+  <div className="absolute inset-0 z-0 overflow-hidden bg-[#071a42]" aria-hidden="true">
+    {/* The navy field itself breathes from deep to bright—this is the primary motion. */}
+    <motion.div animate={{ opacity: [0.12, 0.94, 0.12], scale: [0.96, 1.1, 0.96] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute -inset-28 bg-[radial-gradient(ellipse_at_50%_40%,rgba(82,145,239,.82)_0%,rgba(28,82,171,.72)_31%,rgba(7,26,66,0)_70%)] blur-[42px]" />
+    {/* A defined slow-moving light band makes the background motion read as a wave. */}
+    <motion.div animate={{ x: ['-32%', '32%', '-32%'], opacity: [0.04, 0.48, 0.04] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute -bottom-[35%] -left-[42%] h-[145%] w-[118%] rotate-[14deg] bg-gradient-to-r from-transparent via-sky-300/45 to-transparent blur-[48px]" />
+    <motion.div animate={{ opacity: [0.6, 0.14, 0.6], x: [0, -28, 0], y: [0, 20, 0] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} className="absolute -bottom-64 -left-48 h-[40rem] w-[40rem] rounded-full bg-[#0b3578] blur-[145px]" />
+    <motion.div animate={{ opacity: [0.04, 0.46, 0.04] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(147,197,253,.42)_0%,rgba(7,26,66,0)_58%)]" />
+
+    {/* A soft, custom social-and-AI platform texture replaces the former node pattern. */}
+    <motion.svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" animate={{ x: [0, -24, 0], y: [0, 12, 0], opacity: [0.05, 0.27, 0.05], filter: ['blur(4px)', 'blur(1.4px)', 'blur(4px)'] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} className="absolute -inset-[8%] h-[116%] w-[116%]">
+      <defs>
+        <pattern id="socialPlatformPattern" width="248" height="158" patternUnits="userSpaceOnUse">
+          <g fill="#dbeafe" stroke="#dbeafe" strokeLinecap="round" strokeLinejoin="round">
+            {/* Facebook */}
+            <g transform="translate(18 16) scale(.78)">{socialIcons.facebook}</g>
+            {/* Instagram */}
+            <g transform="translate(103 13) scale(.82)">{socialIcons.instagram}</g>
+            {/* LinkedIn */}
+            <g transform="translate(189 16) scale(.78)">{socialIcons.linkedin}</g>
+
+            {/* WhatsApp-inspired chat/phone mark */}
+            <g transform="translate(36 89)"><circle cx="12" cy="12" r="10" fill="none" strokeWidth="2" /><path d="M7 21l-3 4 5-2" fill="none" strokeWidth="2" /><path d="M9 8c1 4 3 6 7 7l2-2" fill="none" strokeWidth="2" /></g>
+            {/* Pinterest */}
+            <g transform="translate(104 86)"><circle cx="12" cy="12" r="11" fill="none" strokeWidth="2" /><text x="12" y="17" textAnchor="middle" stroke="none" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="700">P</text></g>
+            {/* WordPress */}
+            <g transform="translate(159 86)"><circle cx="14" cy="12" r="12" fill="none" strokeWidth="2" /><text x="14" y="17" textAnchor="middle" stroke="none" fontFamily="Georgia, serif" fontSize="16" fontWeight="700">W</text></g>
+            {/* X */}
+            <g transform="translate(207 87) scale(.7)">{socialIcons.x}</g>
+            {/* Neutral AI/chat badge for ChatGPT-style AI conversations */}
+            <g transform="translate(63 127)"><rect x="0" y="0" width="37" height="21" rx="8" fill="none" strokeWidth="2" /><path d="M10 21l-4 5 9-5" fill="none" strokeWidth="2" /><text x="18.5" y="15" textAnchor="middle" stroke="none" fontFamily="Arial, sans-serif" fontSize="10" fontWeight="700">AI</text></g>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#socialPlatformPattern)" />
+    </motion.svg>
+    <motion.div animate={{ opacity: [0.05, 0.24, 0.05] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(125,211,252,.30),transparent_34%)]" />
+  </div>
+);
+
 const profileCards = [
-  { title: "Healthcare IT", role: "Clinical Portals & EHR", img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80", link: "/healthcare" },
-  { title: "Custom Software", role: "Enterprise Platforms", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80", link: "/solutions/custom-software" },
-  { title: "Cloud Infra", role: "AWS & Azure Scaling", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80", link: "/solutions/cloud" },
-  { title: "UI / UX Design", role: "Cinematic Interfaces", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=400&q=80", link: "/solutions/ui-ux" },
-  { title: "Mobile Apps", role: "iOS & Android", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80", link: "/solutions/mobile" }
+  { title: 'Healthcare IT', role: 'Clinical Portals & EHR', img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80', link: '/healthcare' },
+  { title: 'Custom Software', role: 'Enterprise Platforms', img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80', link: '/solutions/custom-software' },
+  { title: 'Cloud Infra', role: 'AWS & Azure Scaling', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80', link: '/solutions/cloud' },
+  { title: 'UI / UX Design', role: 'Cinematic Interfaces', img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=400&q=80', link: '/solutions/ui-ux' },
+  { title: 'Mobile Apps', role: 'iOS & Android', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80', link: '/solutions/mobile' },
 ];
 
 const testimonials = [
-  { quote: "Skora didn't just build our platform; they re-engineered our entire digital architecture. The cloud scalability they achieved is entirely unmatched.", name: "Elena Rodriguez", role: "Chief Technology Officer", company: "FinTech Global", Logo: Hexagon, avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" },
-  { quote: "HIPAA compliance was our biggest hurdle. Skora delivered a seamless, ultra-secure EHR portal that our clinicians actually love using every day.", name: "Dr. James Carter", role: "Director of Health IT", company: "Apex Medical", Logo: Activity, avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80" },
-  { quote: "Their UI approach completely elevated our brand. We saw a 300% increase in user retention within the first month of launching.", name: "Sarah Lin", role: "VP of Product", company: "Aura Creative", Logo: Triangle, avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" },
-  { quote: "Flawless cross-platform execution. Skora delivered our iOS and Android applications ahead of schedule without sacrificing any performance.", name: "Marcus Johnson", role: "Founder & CEO", company: "Nexus Logistics", Logo: CircleDot, avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" },
-  { quote: "The architectural precision of the Skora team is phenomenal. They handled our AWS migration with zero downtime during peak operations.", name: "Priya Patel", role: "Lead Architect", company: "DataSync Corp", Logo: Cloud, avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" },
+  { quote: "Skora didn't just build our platform; they re-engineered our entire digital architecture. The cloud scalability they achieved is entirely unmatched.", name: 'Elena Rodriguez', role: 'Chief Technology Officer', Logo: Hexagon, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80' },
+  { quote: 'HIPAA compliance was our biggest hurdle. Skora delivered a seamless, ultra-secure EHR portal that our clinicians actually love using every day.', name: 'Dr. James Carter', role: 'Director of Health IT', Logo: Activity, avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80' },
+  { quote: 'Their cinematic UI approach completely elevated our brand. We saw a 300% increase in user retention within the first month of launching.', name: 'Sarah Lin', role: 'VP of Product', Logo: Triangle, avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80' },
+  { quote: 'Flawless cross-platform execution. Skora delivered our iOS and Android applications ahead of schedule without sacrificing any performance.', name: 'Marcus Johnson', role: 'Founder & CEO', Logo: CircleDot, avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80' },
+  { quote: 'The architectural precision of the Skora team is phenomenal. They handled our AWS migration with zero downtime during peak operations.', name: 'Priya Patel', role: 'Lead Architect', Logo: Cloud, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80' },
 ];
 
-const Hero = () => {
-  return (
-    <>
-      <style>{`
-        @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .animate-scroll-marquee { display: flex; width: max-content; animation: scrollMarquee 40s linear infinite; }
-        .marquee-track:hover .animate-scroll-marquee { animation-play-state: paused; }
-      `}</style>
+const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
 
-      {/* ========================================= */}
-      {/* 1. PROFESSIONAL HERO HEADER                 */}
-      {/* ========================================= */}
-      <div className="relative w-full pt-20 pb-16 flex flex-col items-center justify-start overflow-hidden border-b border-slate-200">
-        
-        {/* New Clean B2B Background */}
-        <EnterpriseBackground />
+const Hero = () => (
+  <>
+    <style>{`
+      @keyframes scrollMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .animate-scroll-marquee { display: flex; width: max-content; animation: scrollMarquee 42s linear infinite; }
+      .marquee-track:hover .animate-scroll-marquee { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) { .animate-scroll-marquee { animation-play-state: paused; } }
+    `}</style>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center w-full mt-10">
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-widest mb-8 shadow-sm"
-          >
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span> Skora Enterprise Architecture
+    <section className="relative min-h-[720px] overflow-hidden border-b border-white/10">
+      <EnterpriseBackground />
+
+      {/* FIX APPLIED HERE: Changed pt-10 to pt-36 and lg:pt-12 to lg:pt-48 to push content below the Navbar */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 pt-24 text-center sm:px-6 lg:pt-36">
+        <motion.div initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.12 } } }}>
+          <motion.div variants={fadeUp} transition={{ duration: 0.55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-200 shadow-sm backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-sky-300" /> Enterprise technology partner
           </motion.div>
-
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.05] mb-6"
-          >
-            Architecting the Future of <br />
-            <span className="text-blue-600">Enterprise Systems.</span>
+          <motion.h1 variants={fadeUp} transition={{ duration: 0.65 }} className="mx-auto max-w-5xl text-5xl font-semibold leading-[1.03] tracking-[-0.05em] text-white md:text-6xl lg:text-[5.4rem]">
+            Innovation doesn't wait.<br /> Neither does <span className="text-sky-300">Skora.</span>
           </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed font-medium"
-          >
-            We design, build, and scale mission-critical software infrastructure, HIPAA-compliant portals, and high-performance cloud applications.
+          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-relaxed text-slate-200 md:text-xl">
+            We architect custom enterprise platforms and dedicated healthcare IT solutions.
           </motion.p>
-
-          <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <Link to="/contact">
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex items-center gap-2 px-8 py-3.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20 z-20 relative cursor-pointer"
-              >
-                <Calendar size={18} /> Book a Strategy Call
-              </motion.div>
-            </Link>
-
-            <Link to="/solutions">
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex items-center gap-2 px-8 py-3.5 bg-white border border-slate-200 text-slate-800 font-bold rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm z-20 relative cursor-pointer"
-              >
-                <Layers size={18} /> Explore Solutions
-              </motion.div>
-            </Link>
-          </div>
-
-          {/* THE 5 PROFILE CARDS - Cleaned up to match new styling */}
-          <div className="w-full overflow-x-auto pb-6 hide-scrollbar relative z-20">
-            <div className="flex flex-nowrap lg:flex-wrap items-center justify-center gap-4 md:gap-5 min-w-max lg:min-w-0 px-4 lg:px-0">
-              {profileCards.map((card, index) => (
-                <Link to={card.link} key={index}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 + (index * 0.1), ease: "easeOut" }}
-                    className="w-[160px] sm:w-[180px] bg-white p-2 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-1 transition-all group cursor-pointer text-left"
-                  >
-                    <div className="w-full h-24 rounded-lg overflow-hidden mb-3 relative">
-                      <div className="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors z-10"></div>
-                      <img src={card.img} alt={card.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    </div>
-                    <div className="px-1 pb-1">
-                      <h4 className="text-slate-900 font-bold text-sm mb-0.5">{card.title}</h4>
-                      <p className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider">{card.role}</p>
-                    </div>
-                  </motion.div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================= */}
-      {/* 2. THE 5-CARD BENTO BOX SECTION             */}
-      {/* ========================================= */}
-      <div className="relative z-20 w-full bg-[#eaf4fe] py-24">
-        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }}
-            className="mb-12 text-center lg:text-left lg:pl-4"
-          >
-            <h2 className="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">Capabilities</h2>
-            <h3 className="text-3xl font-extrabold text-slate-900">What We Build at Skora</h3>
+          <motion.div variants={fadeUp} transition={{ duration: 0.55 }} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link to="/contact" className="inline-flex"><span className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-[#071a42] shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-sky-200"><Calendar size={17} /> Schedule Consultation <ArrowRight size={16} /></span></Link>
+            <Link to="/solutions" className="inline-flex"><span className="inline-flex items-center gap-2 rounded-lg border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-white hover:bg-white/20"><Layers size={17} /> Explore Capabilities</span></Link>
           </motion.div>
+        </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <Link to="/solutions/custom-software" className="group lg:col-span-1 lg:row-span-2 bg-white border border-blue-100 rounded-3xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between overflow-hidden relative">
-              <div className="absolute -right-20 -top-20 w-64 h-64 bg-blue-50 rounded-full group-hover:scale-150 transition-transform duration-700 ease-out z-0"></div>
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-8 shadow-inner"><Code size={28} /></div>
-                <h4 className="text-3xl font-extrabold text-slate-900 mb-4 leading-tight">Custom Enterprise <br/> Platforms</h4>
-                <p className="text-slate-600 text-base leading-relaxed mb-8">We engineer scalable, complex web applications and multi-user institutional management systems tailored entirely to your operational workflows.</p>
-              </div>
-              <span className="relative z-10 text-blue-600 font-bold flex items-center gap-2 group-hover:gap-3 transition-all text-lg">Explore Enterprise Solutions <ArrowRight size={20} /></span>
-            </Link>
-
-            <Link to="/healthcare" className="group bg-white border border-emerald-200 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-bl-xl uppercase tracking-wider shadow-sm">Dedicated Team</div>
-              <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><Activity size={24} /></div>
-              <h4 className="text-xl font-bold text-slate-900 mb-2">Healthcare IT Portals</h4>
-              <p className="text-slate-600 text-sm leading-relaxed">HIPAA-compliant clinic systems, patient management, and EHR integrations.</p>
-            </Link>
-
-            <Link to="/solutions/cloud" className="group bg-white border border-blue-100 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-              <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><Cloud size={24} /></div>
-              <h4 className="text-xl font-bold text-slate-900 mb-2">Cloud Architecture</h4>
-              <p className="text-slate-600 text-sm leading-relaxed">Secure AWS & Azure deployments, seamless database migrations, and robust infra.</p>
-            </Link>
-
-            <Link to="/solutions/ui-ux" className="group bg-white border border-blue-100 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-              <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><LayoutTemplate size={24} /></div>
-              <h4 className="text-xl font-bold text-slate-900 mb-2">Cinematic UI / UX</h4>
-              <p className="text-slate-600 text-sm leading-relaxed">Premium digital design, aesthetic precision, and interactive animations.</p>
-            </Link>
-
-            <Link to="/solutions/mobile" className="group bg-white border border-blue-100 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-              <div className="w-12 h-12 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><Smartphone size={24} /></div>
-              <h4 className="text-xl font-bold text-slate-900 mb-2">Mobile Applications</h4>
-              <p className="text-slate-600 text-sm leading-relaxed">High-performance, cross-platform mobile experiences built for speed.</p>
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================= */}
-      {/* 3. PREMIUM LUMINOUS TESTIMONIAL CAROUSEL  */}
-      {/* ========================================= */}
-      <div className="relative z-30 w-full bg-[#f8fafc] py-32 overflow-hidden border-t border-white">
-        
-        {/* Animated Mesh Gradient & Ethereal Orbs */}
-        <motion.div 
-          animate={{ x: [0, 50, 0], y: [0, -30, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} 
-          className="absolute -top-[20%] -left-[10%] w-[60%] h-[80%] bg-blue-300/30 rounded-full blur-[130px] pointer-events-none" 
-        />
-        <motion.div 
-          animate={{ x: [0, -40, 0], y: [0, 50, 0] }} transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }} 
-          className="absolute top-[20%] -right-[10%] w-[50%] h-[90%] bg-cyan-300/30 rounded-full blur-[140px] pointer-events-none" 
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }} 
-          className="absolute -bottom-[20%] left-[20%] w-[40%] h-[50%] bg-indigo-300/20 rounded-full blur-[120px] pointer-events-none" 
-        />
-
-        {/* Elegant Dot Grid Overlay (Matches the premium tech vibe) */}
-        <div className="absolute inset-0 opacity-[0.4] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)', backgroundSize: '32px 32px' }}></div>
-
-        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-20 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-widest mb-6 shadow-sm">
-            <Star size={14} className="fill-blue-500" /> Global Trust
-          </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Partnered with the Best</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-lg font-medium leading-relaxed">Hear from the engineering leaders and executives who scaled their operations with Skora.</p>
-        </div>
-
-        {/* Infinite Scroll Marquee Track */}
-        <div className="relative w-full flex overflow-hidden marquee-track py-8">
-          
-          <div className="absolute top-0 left-0 bottom-0 w-24 md:w-56 bg-gradient-to-r from-[#f8fafc] to-transparent z-20 pointer-events-none"></div>
-          <div className="absolute top-0 right-0 bottom-0 w-24 md:w-56 bg-gradient-to-l from-[#f8fafc] to-transparent z-20 pointer-events-none"></div>
-
-          <div className="animate-scroll-marquee gap-8 px-4">
-            {[...testimonials, ...testimonials].map((testimony, idx) => (
-              <div
-                key={idx}
-                className="group relative w-[360px] md:w-[420px] flex-shrink-0 bg-white/70 backdrop-blur-2xl border border-white hover:border-blue-300 rounded-[2rem] p-10 transition-all duration-500 shadow-[0_15px_40px_rgba(37,99,235,0.06)] hover:shadow-[0_25px_50px_rgba(37,99,235,0.15)] hover:-translate-y-3 cursor-pointer"
-              >
-                <Quote size={120} className="absolute -top-6 -right-6 text-blue-50/80 group-hover:text-blue-100 transition-colors duration-500 rotate-12" />
-                <div className="relative z-10">
-                  <div className="flex gap-1 mb-8">
-                    {[1,2,3,4,5].map(star => <Star key={star} size={18} className="fill-amber-400 text-amber-400" />)}
-                  </div>
-                  <p className="text-slate-700 text-[17px] font-medium leading-relaxed italic mb-10 h-28 line-clamp-4">
-                    "{testimony.quote}"
-                  </p>
-                  <div className="flex items-center justify-between pt-6 border-t border-blue-100/60">
-                    <div className="flex items-center gap-4">
-                      <img src={testimony.avatar} alt={testimony.name} className="w-14 h-14 rounded-full object-cover border-[3px] border-white shadow-md group-hover:border-blue-400 transition-colors duration-300" />
-                      <div>
-                        <h4 className="text-slate-900 font-bold text-sm mb-0.5">{testimony.name}</h4>
-                        <p className="text-blue-600 font-bold text-[11px] uppercase tracking-wider">{testimony.role}</p>
-                      </div>
-                    </div>
-                    <div className="w-12 h-12 rounded-full bg-blue-50/80 border border-blue-100 flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-inner">
-                      <testimony.Logo size={20} />
-                    </div>
-                  </div>
-                </div>
-              </div>
+        {/* Original profile-card concept retained, now using a quieter, consistent glass treatment. */}
+        <div className="mt-14 w-full overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex min-w-max items-stretch justify-center gap-3 px-2 lg:min-w-0 lg:flex-wrap">
+            {profileCards.map((card, index) => (
+              <Link to={card.link} key={card.title}>
+                <motion.article initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.7 + index * 0.09 }} whileHover={{ y: -6 }} className="w-[174px] overflow-hidden rounded-xl border border-white/20 bg-white/10 p-2 text-left shadow-[0_14px_32px_rgba(0,0,0,0.16)] backdrop-blur-xl transition hover:border-sky-200/65 hover:bg-white/15 hover:shadow-[0_20px_40px_rgba(0,0,0,0.24)]">
+                  <div className="h-24 overflow-hidden rounded-lg"><img src={card.img} alt={card.title} className="h-full w-full object-cover transition duration-500 hover:scale-105" /></div>
+                  <div className="px-1 pb-1 pt-3"><h2 className="text-sm font-bold text-white">{card.title}</h2><p className="mt-1 text-[11px] font-semibold text-sky-200">{card.role}</p></div>
+                </motion.article>
+              </Link>
             ))}
           </div>
         </div>
       </div>
-    </>
-  );
-};
+    </section>
+
+    <section className="bg-slate-50 py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={fadeUp} transition={{ duration: 0.55 }} className="mb-12 max-w-xl">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-blue-700">Capabilities</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">What We Build at Skora</h2>
+        </motion.div>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <Link to="/solutions/custom-software" className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl lg:row-span-2">
+            <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-blue-50 transition duration-700 group-hover:scale-150" />
+            <div className="relative flex h-full flex-col justify-between"><div><div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Code size={25} /></div><h3 className="text-3xl font-semibold tracking-tight text-slate-950">Custom Enterprise Platforms</h3><p className="mt-4 leading-relaxed text-slate-600">We engineer scalable web applications and multi-user systems tailored to your operational workflows.</p></div><span className="mt-8 inline-flex items-center gap-2 font-bold text-blue-700">Explore Enterprise Solutions <ArrowRight size={18} /></span></div>
+          </Link>
+          {[
+            { link: '/healthcare', Icon: Activity, title: 'Healthcare IT Portals', description: 'HIPAA-compliant clinic systems, patient management, and EHR integrations.', iconClass: 'bg-emerald-50 text-emerald-700' },
+            { link: '/solutions/cloud', Icon: Cloud, title: 'Cloud Architecture', description: 'Secure AWS & Azure deployments, seamless database migrations, and robust infrastructure.', iconClass: 'bg-indigo-50 text-indigo-700' },
+            { link: '/solutions/ui-ux', Icon: LayoutTemplate, title: 'Cinematic UI / UX', description: 'Premium digital design, aesthetic precision, and clear product experiences.', iconClass: 'bg-purple-50 text-purple-700' },
+            { link: '/solutions/mobile', Icon: Smartphone, title: 'Mobile Applications', description: 'High-performance, cross-platform mobile experiences built for speed.', iconClass: 'bg-sky-50 text-sky-700' },
+          ].map(({ link, Icon, title, description, iconClass }) => (
+            <Link key={title} to={link} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"><div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${iconClass}`}><Icon size={22} /></div><h3 className="text-xl font-bold text-slate-900">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p></Link>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="relative overflow-hidden border-t border-slate-200 bg-[#f8fbff] py-28">
+      <div aria-hidden="true" className="absolute inset-0 opacity-[0.25]" style={{ backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+      <motion.div aria-hidden="true" animate={{ x: [0, 40, 0], y: [0, -25, 0] }} transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }} className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-blue-200/30 blur-[100px]" />
+      <div className="relative mx-auto mb-14 max-w-3xl px-4 text-center"><div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/85 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700"><Star size={14} className="fill-blue-600" /> Global Trust</div><h2 className="mt-6 text-4xl font-semibold tracking-tight text-slate-950 md:text-5xl">Partnered with the Best</h2><p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">Hear from engineering leaders and executives who scaled their operations with Skora.</p></div>
+      <div className="marquee-track relative flex overflow-hidden py-4"><div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#f8fbff] to-transparent md:w-48" /><div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#f8fbff] to-transparent md:w-48" /><div className="animate-scroll-marquee gap-6 px-3">{[...testimonials, ...testimonials].map((item, index) => (<article key={`${item.name}-${index}`} className="w-[350px] shrink-0 rounded-2xl border border-slate-200 bg-white/85 p-8 shadow-[0_16px_36px_rgba(15,23,42,0.07)] backdrop-blur"><Quote size={36} className="text-blue-200" /><div className="mt-5 flex gap-1">{[1, 2, 3, 4, 5].map((star) => <Star key={star} size={15} className="fill-amber-400 text-amber-400" />)}</div><p className="mt-5 min-h-28 text-[15px] font-medium leading-relaxed text-slate-700">“{item.quote}”</p><div className="mt-7 flex items-center justify-between border-t border-slate-100 pt-5"><div className="flex items-center gap-3"><img src={item.avatar} alt={item.name} className="h-11 w-11 rounded-full object-cover" /><div><h3 className="text-sm font-bold text-slate-900">{item.name}</h3><p className="text-[10px] font-bold uppercase tracking-wider text-blue-700">{item.role}</p></div></div><item.Logo size={19} className="text-blue-600" /></div></article>))}</div></div>
+    </section>
+  </>
+);
 
 export default Hero;
