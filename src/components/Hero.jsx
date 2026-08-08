@@ -65,6 +65,39 @@ const iceCubes = [
 
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
 
+const expertiseRow1 = [
+  { name: 'HTML5', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', fallback: 'https://cdn.simpleicons.org/html5' },
+  { name: 'CSS3', category: 'Styling', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', fallback: 'https://cdn.simpleicons.org/css3' },
+  { name: 'JavaScript', category: 'Language', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', fallback: 'https://cdn.simpleicons.org/javascript' },
+  { name: 'TypeScript', category: 'Language', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', fallback: 'https://cdn.simpleicons.org/typescript' },
+  { name: 'React', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', fallback: 'https://cdn.simpleicons.org/react' },
+  { name: 'Node.js', category: 'Backend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', fallback: 'https://cdn.simpleicons.org/nodedotjs' },
+  { name: 'Python', category: 'Language', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', fallback: 'https://cdn.simpleicons.org/python' },
+  { name: 'PHP', category: 'Backend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', fallback: 'https://cdn.simpleicons.org/php' },
+  { name: 'Laravel', category: 'Backend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg', fallback: 'https://cdn.simpleicons.org/laravel' },
+  { name: 'Angular', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg', fallback: 'https://cdn.simpleicons.org/angular' },
+  { name: 'Vue.js', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg', fallback: 'https://cdn.simpleicons.org/vuedotjs' },
+  { name: 'WordPress', category: 'CMS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-original.svg', fallback: 'https://cdn.simpleicons.org/wordpress' },
+  { name: 'Bootstrap', category: 'Styling', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg', fallback: 'https://cdn.simpleicons.org/bootstrap' },
+  { name: 'Tailwind CSS', category: 'Styling', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', fallback: 'https://cdn.simpleicons.org/tailwindcss' },
+];
+
+const expertiseRow2 = [
+  { name: 'AWS', category: 'Cloud', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg' },
+  { name: 'Docker', category: 'DevOps', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', fallback: 'https://cdn.simpleicons.org/docker' },
+  { name: 'Figma', category: 'Design', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg', fallback: 'https://cdn.simpleicons.org/figma' },
+  { name: 'GitHub', category: 'DevOps', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', fallback: 'https://cdn.simpleicons.org/github' },
+  { name: 'Facebook', category: 'Social Media', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.svg' },
+  { name: 'Instagram', category: 'Social Media', icon: 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg', fallback: 'https://cdn.simpleicons.org/instagram' },
+  { name: 'LinkedIn', category: 'Social Media', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png' },
+  { name: 'X', category: 'Social Media', icon: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg', fallback: 'https://cdn.simpleicons.org/x' },
+  { name: 'Pinterest', category: 'Social Media', icon: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Pinterest-logo.org.svg', fallback: 'https://cdn.simpleicons.org/pinterest' },
+  { name: 'Meta', category: 'Platform', icon: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg', fallback: 'https://cdn.simpleicons.org/meta' },
+  { name: 'Google Ads', category: 'Marketing', icon: 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Ads_logo.svg', fallback: 'https://cdn.simpleicons.org/googleads' },
+  { name: 'Google Map', category: 'API & Service', icon: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Google_Maps_icon_%282020%29.svg', fallback: 'https://cdn.simpleicons.org/googlemaps' },
+  { name: 'Canva', category: 'Design', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Canva_icon_2021.svg' },
+];
+
 const EnterpriseBackground = () => (
   <div className="absolute inset-0 z-0 overflow-hidden bg-[#071a42]" aria-hidden="true">
     <motion.div animate={{ opacity: [0.12, 0.94, 0.12], scale: [0.96, 1.1, 0.96] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute -inset-28 bg-[radial-gradient(ellipse_at_50%_40%,rgba(82,145,239,.82)_0%,rgba(28,82,171,.72)_31%,rgba(7,26,66,0)_70%)] blur-[42px]" />
@@ -89,7 +122,7 @@ const EnterpriseBackground = () => (
       </defs>
       <rect width="100%" height="100%" fill="url(#socialPlatformPattern)" />
     </motion.svg>
-    <motion.div animate={{ opacity: [0.05, 0.24, 0.05] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(125,211,252,.30),transparent_34%)]" />
+    <motion.div animate={{ opacity: [0.05, 0.24, 0.05] }} transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(125,211,252,.30),transparent_34%)]" />
   </div>
 );
 
@@ -99,7 +132,17 @@ const Hero = () => (
       @keyframes scrollMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       .animate-scroll-marquee { display: flex; width: max-content; animation: scrollMarquee 42s linear infinite; }
       .marquee-track:hover .animate-scroll-marquee { animation-play-state: paused; }
-      @media (prefers-reduced-motion: reduce) { .animate-scroll-marquee { animation-play-state: paused; } }
+
+      @keyframes marqueeLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @keyframes marqueeRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+      .animate-marquee-left { display: flex; width: max-content; animation: marqueeLeft 38s linear infinite; }
+      .animate-marquee-right { display: flex; width: max-content; animation: marqueeRight 38s linear infinite; }
+      .marquee-container:hover .animate-marquee-left,
+      .marquee-container:hover .animate-marquee-right { animation-play-state: paused; }
+
+      @media (prefers-reduced-motion: reduce) { 
+        .animate-scroll-marquee, .animate-marquee-left, .animate-marquee-right { animation-play-state: paused; } 
+      }
     `}</style>
 
     {/* HERO SECTION */}
@@ -182,7 +225,7 @@ const Hero = () => (
               repeat: Infinity,
               ease: "easeInOut",
               delay: cube.delay,
-              times: [0, 0.15, 0.85, 1] 
+              times: [0, 0.15, 0.85, 1]
             }}
             className={`absolute ${cube.size} flex items-center justify-center rounded-3xl bg-gradient-to-br from-sky-200/40 via-sky-400/10 to-white/5 border border-white/40 shadow-[inset_0_4px_20px_rgba(255,255,255,0.3),_0_15px_35px_rgba(0,0,0,0.5)] backdrop-blur-md pointer-events-auto cursor-pointer`}
             style={{ left: cube.left }}
@@ -214,6 +257,114 @@ const Hero = () => (
         >
           Dominate every channel. Our engineered digital strategies align your enterprise with the platforms that drive absolute, quantifiable scale.
         </motion.p>
+      </div>
+    </section>
+
+    {/* ========================================= */}
+    {/* OUR EXPERTISE SECTION                     */}
+    {/* ========================================= */}
+    <section className="relative overflow-hidden border-t border-slate-200 bg-slate-50 py-10">
+      {/* Background radial grid & soft ambient glows */}
+      <div aria-hidden="true" className="absolute inset-0 opacity-[0.35]" style={{ backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+      <div className="pointer-events-none absolute -left-32 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-blue-200/40 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-32 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-indigo-200/40 blur-[100px]" />
+
+      <div className="relative mx-auto mb-8 max-w-4xl px-4 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl md:text-6xl">
+            Our Expertise
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg">
+            Empowering scalable digital ecosystems with industry-standard development frameworks, cloud solutions, and social media platforms.
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Marquee Row 1 - Left */}
+      <div className="marquee-container relative flex overflow-hidden py-3">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-slate-50 to-transparent md:w-48" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-slate-50 to-transparent md:w-48" />
+
+        <div className="animate-marquee-left flex gap-5 px-4 py-2">
+          {[...expertiseRow1, ...expertiseRow1, ...expertiseRow1].map((item, index) => (
+            <motion.div
+              key={`row1-${item.name}-${index}`}
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="group flex h-[135px] w-[145px] shrink-0 cursor-pointer select-none flex-col items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] backdrop-blur transition-all duration-300 hover:border-sky-300 hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
+            >
+              {/* Centered Large Logo */}
+              <div className="flex h-14 w-full items-center justify-center p-1">
+                <img
+                  src={item.icon}
+                  alt={item.name}
+                  className="max-h-12 max-w-12 object-contain transition-transform duration-300 group-hover:scale-110"
+                  onError={(e) => {
+                    if (item.fallback && e.target.src !== item.fallback) {
+                      e.target.src = item.fallback;
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Bottom Name & Category */}
+              <div className="w-full text-center">
+                <h3 className="text-xs font-bold text-slate-800 transition-colors group-hover:text-sky-600 line-clamp-1">
+                  {item.name}
+                </h3>
+                <span className="mt-0.5 block text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+                  {item.category}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Marquee Row 2 - Right */}
+      <div className="marquee-container relative flex overflow-hidden py-3 mt-4">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-slate-50 to-transparent md:w-48" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-slate-50 to-transparent md:w-48" />
+
+        <div className="animate-marquee-right flex gap-5 px-4 py-2">
+          {[...expertiseRow2, ...expertiseRow2, ...expertiseRow2].map((item, index) => (
+            <motion.div
+              key={`row2-${item.name}-${index}`}
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="group flex h-[135px] w-[145px] shrink-0 cursor-pointer select-none flex-col items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] backdrop-blur transition-all duration-300 hover:border-sky-300 hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
+            >
+              {/* Centered Large Logo */}
+              <div className="flex h-14 w-full items-center justify-center p-1">
+                <img
+                  src={item.icon}
+                  alt={item.name}
+                  className="max-h-12 max-w-12 object-contain transition-transform duration-300 group-hover:scale-110"
+                  onError={(e) => {
+                    if (item.fallback && e.target.src !== item.fallback) {
+                      e.target.src = item.fallback;
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Bottom Name & Category */}
+              <div className="w-full text-center">
+                <h3 className="text-xs font-bold text-slate-800 transition-colors group-hover:text-sky-600 line-clamp-1">
+                  {item.name}
+                </h3>
+                <span className="mt-0.5 block text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+                  {item.category}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
 
