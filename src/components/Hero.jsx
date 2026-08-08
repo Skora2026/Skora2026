@@ -12,9 +12,18 @@ import {
   Smartphone,
   Star,
   Triangle,
+  MessageCircle,
+  Search,
+  Infinity as InfinityIcon,
+  ShoppingCart,
+  Megaphone,
+  MessageSquare
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+
+// Import your premium 3D Laptop Slider component
+import LaptopSlider from './LaptopSlider';
 
 const socialIcons = {
   facebook: <path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4C0 23.4.6 24 1.3 24h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1V7l-1.9.1c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0Z" />,
@@ -23,47 +32,7 @@ const socialIcons = {
   linkedin: <path d="M19 0H5C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5ZM8 19H5V8h3v11ZM6.5 6.7c-1 0-1.8-.8-1.8-1.8s.8-1.8 1.8-1.8 1.8.8 1.8 1.8-.8 1.8-1.8 1.8ZM20 19h-3v-5.6c0-3.4-4-3.1-4 0V19h-3V8h3v1.8c1.4-2.6 7-2.8 7 2.5V19Z" />,
 };
 
-/* Navy hero with a living connected-node field. */
-const EnterpriseBackground = () => (
-  <div className="absolute inset-0 z-0 overflow-hidden bg-[#071a42]" aria-hidden="true">
-    {/* The navy field itself breathes from deep to bright—this is the primary motion. */}
-    <motion.div animate={{ opacity: [0.12, 0.94, 0.12], scale: [0.96, 1.1, 0.96] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute -inset-28 bg-[radial-gradient(ellipse_at_50%_40%,rgba(82,145,239,.82)_0%,rgba(28,82,171,.72)_31%,rgba(7,26,66,0)_70%)] blur-[42px]" />
-    {/* A defined slow-moving light band makes the background motion read as a wave. */}
-    <motion.div animate={{ x: ['-32%', '32%', '-32%'], opacity: [0.04, 0.48, 0.04] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute -bottom-[35%] -left-[42%] h-[145%] w-[118%] rotate-[14deg] bg-gradient-to-r from-transparent via-sky-300/45 to-transparent blur-[48px]" />
-    <motion.div animate={{ opacity: [0.6, 0.14, 0.6], x: [0, -28, 0], y: [0, 20, 0] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} className="absolute -bottom-64 -left-48 h-[40rem] w-[40rem] rounded-full bg-[#0b3578] blur-[145px]" />
-    <motion.div animate={{ opacity: [0.04, 0.46, 0.04] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(147,197,253,.42)_0%,rgba(7,26,66,0)_58%)]" />
-
-    {/* A soft, custom social-and-AI platform texture replaces the former node pattern. */}
-    <motion.svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" animate={{ x: [0, -24, 0], y: [0, 12, 0], opacity: [0.05, 0.27, 0.05], filter: ['blur(4px)', 'blur(1.4px)', 'blur(4px)'] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} className="absolute -inset-[8%] h-[116%] w-[116%]">
-      <defs>
-        <pattern id="socialPlatformPattern" width="248" height="158" patternUnits="userSpaceOnUse">
-          <g fill="#dbeafe" stroke="#dbeafe" strokeLinecap="round" strokeLinejoin="round">
-            {/* Facebook */}
-            <g transform="translate(18 16) scale(.78)">{socialIcons.facebook}</g>
-            {/* Instagram */}
-            <g transform="translate(103 13) scale(.82)">{socialIcons.instagram}</g>
-            {/* LinkedIn */}
-            <g transform="translate(189 16) scale(.78)">{socialIcons.linkedin}</g>
-
-            {/* WhatsApp-inspired chat/phone mark */}
-            <g transform="translate(36 89)"><circle cx="12" cy="12" r="10" fill="none" strokeWidth="2" /><path d="M7 21l-3 4 5-2" fill="none" strokeWidth="2" /><path d="M9 8c1 4 3 6 7 7l2-2" fill="none" strokeWidth="2" /></g>
-            {/* Pinterest */}
-            <g transform="translate(104 86)"><circle cx="12" cy="12" r="11" fill="none" strokeWidth="2" /><text x="12" y="17" textAnchor="middle" stroke="none" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="700">P</text></g>
-            {/* WordPress */}
-            <g transform="translate(159 86)"><circle cx="14" cy="12" r="12" fill="none" strokeWidth="2" /><text x="14" y="17" textAnchor="middle" stroke="none" fontFamily="Georgia, serif" fontSize="16" fontWeight="700">W</text></g>
-            {/* X */}
-            <g transform="translate(207 87) scale(.7)">{socialIcons.x}</g>
-            {/* Neutral AI/chat badge for ChatGPT-style AI conversations */}
-            <g transform="translate(63 127)"><rect x="0" y="0" width="37" height="21" rx="8" fill="none" strokeWidth="2" /><path d="M10 21l-4 5 9-5" fill="none" strokeWidth="2" /><text x="18.5" y="15" textAnchor="middle" stroke="none" fontFamily="Arial, sans-serif" fontSize="10" fontWeight="700">AI</text></g>
-          </g>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#socialPlatformPattern)" />
-    </motion.svg>
-    <motion.div animate={{ opacity: [0.05, 0.24, 0.05] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(125,211,252,.30),transparent_34%)]" />
-  </div>
-);
-
+/* --- Data Objects --- */
 const profileCards = [
   { title: 'Healthcare IT', role: 'Clinical Portals & EHR', img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80', link: '/healthcare' },
   { title: 'Custom Software', role: 'Enterprise Platforms', img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80', link: '/solutions/custom-software' },
@@ -80,7 +49,49 @@ const testimonials = [
   { quote: 'The architectural precision of the Skora team is phenomenal. They handled our AWS migration with zero downtime during peak operations.', name: 'Priya Patel', role: 'Lead Architect', Logo: Cloud, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80' },
 ];
 
+const iceCubes = [
+  { name: 'Instagram', icon: <svg viewBox="0 0 24 24" className="w-10 h-10 fill-white drop-shadow-md">{socialIcons.instagram}</svg>, size: 'h-28 w-28', left: '8%', delay: 0 },
+  { name: 'Facebook', icon: <svg viewBox="0 0 24 24" className="w-12 h-12 fill-white drop-shadow-md">{socialIcons.facebook}</svg>, size: 'h-32 w-32', left: '80%', delay: 1.5 },
+  { name: 'WhatsApp', icon: <MessageCircle size={44} color="white" strokeWidth={1.5} className="drop-shadow-md" />, size: 'h-24 w-24', left: '15%', delay: 3 },
+  { name: 'LinkedIn', icon: <svg viewBox="0 0 24 24" className="w-14 h-14 fill-white drop-shadow-md">{socialIcons.linkedin}</svg>, size: 'h-36 w-36', left: '25%', delay: 0.5 },
+  { name: 'Google', icon: <Search size={40} color="white" strokeWidth={2.5} className="drop-shadow-md" />, size: 'h-24 w-24', left: '65%', delay: 2 },
+  { name: 'Meta', icon: <InfinityIcon size={56} color="white" strokeWidth={1.5} className="drop-shadow-md" />, size: 'h-32 w-32', left: '72%', delay: 3.5 },
+  { name: 'Amazon', icon: <ShoppingCart size={40} color="white" strokeWidth={2} className="drop-shadow-md" />, size: 'h-28 w-28', left: '35%', delay: 1.2 },
+  { name: 'Pinterest', icon: <span className="text-white font-serif text-5xl font-bold drop-shadow-md">P</span>, size: 'h-24 w-24', left: '88%', delay: 0.8 },
+  { name: 'WordPress', icon: <span className="text-white font-serif text-4xl font-bold drop-shadow-md">W</span>, size: 'h-20 w-20', left: '5%', delay: 2.5 },
+  { name: 'Workchat', icon: <MessageSquare size={36} color="white" strokeWidth={1.5} className="drop-shadow-md" />, size: 'h-20 w-20', left: '55%', delay: 4 },
+  { name: 'Google Ads', icon: <Megaphone size={44} color="white" strokeWidth={1.5} className="drop-shadow-md" />, size: 'h-28 w-28', left: '45%', delay: 0.2 },
+];
+
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
+
+const EnterpriseBackground = () => (
+  <div className="absolute inset-0 z-0 overflow-hidden bg-[#071a42]" aria-hidden="true">
+    <motion.div animate={{ opacity: [0.12, 0.94, 0.12], scale: [0.96, 1.1, 0.96] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute -inset-28 bg-[radial-gradient(ellipse_at_50%_40%,rgba(82,145,239,.82)_0%,rgba(28,82,171,.72)_31%,rgba(7,26,66,0)_70%)] blur-[42px]" />
+    <motion.div animate={{ x: ['-32%', '32%', '-32%'], opacity: [0.04, 0.48, 0.04] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute -bottom-[35%] -left-[42%] h-[145%] w-[118%] rotate-[14deg] bg-gradient-to-r from-transparent via-sky-300/45 to-transparent blur-[48px]" />
+    <motion.div animate={{ opacity: [0.6, 0.14, 0.6], x: [0, -28, 0], y: [0, 20, 0] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} className="absolute -bottom-64 -left-48 h-[40rem] w-[40rem] rounded-full bg-[#0b3578] blur-[145px]" />
+    <motion.div animate={{ opacity: [0.04, 0.46, 0.04] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(147,197,253,.42)_0%,rgba(7,26,66,0)_58%)]" />
+
+    <motion.svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" animate={{ x: [0, -24, 0], y: [0, 12, 0], opacity: [0.05, 0.27, 0.05], filter: ['blur(4px)', 'blur(1.4px)', 'blur(4px)'] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} className="absolute -inset-[8%] h-[116%] w-[116%]">
+      <defs>
+        <pattern id="socialPlatformPattern" width="248" height="158" patternUnits="userSpaceOnUse">
+          <g fill="#dbeafe" stroke="#dbeafe" strokeLinecap="round" strokeLinejoin="round">
+            <g transform="translate(18 16) scale(.78)">{socialIcons.facebook}</g>
+            <g transform="translate(103 13) scale(.82)">{socialIcons.instagram}</g>
+            <g transform="translate(189 16) scale(.78)">{socialIcons.linkedin}</g>
+            <g transform="translate(36 89)"><circle cx="12" cy="12" r="10" fill="none" strokeWidth="2" /><path d="M7 21l-3 4 5-2" fill="none" strokeWidth="2" /><path d="M9 8c1 4 3 6 7 7l2-2" fill="none" strokeWidth="2" /></g>
+            <g transform="translate(104 86)"><circle cx="12" cy="12" r="11" fill="none" strokeWidth="2" /><text x="12" y="17" textAnchor="middle" stroke="none" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="700">P</text></g>
+            <g transform="translate(159 86)"><circle cx="14" cy="12" r="12" fill="none" strokeWidth="2" /><text x="14" y="17" textAnchor="middle" stroke="none" fontFamily="Georgia, serif" fontSize="16" fontWeight="700">W</text></g>
+            <g transform="translate(207 87) scale(.7)">{socialIcons.x}</g>
+            <g transform="translate(63 127)"><rect x="0" y="0" width="37" height="21" rx="8" fill="none" strokeWidth="2" /><path d="M10 21l-4 5 9-5" fill="none" strokeWidth="2" /><text x="18.5" y="15" textAnchor="middle" stroke="none" fontFamily="Arial, sans-serif" fontSize="10" fontWeight="700">AI</text></g>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#socialPlatformPattern)" />
+    </motion.svg>
+    <motion.div animate={{ opacity: [0.05, 0.24, 0.05] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(125,211,252,.30),transparent_34%)]" />
+  </div>
+);
 
 const Hero = () => (
   <>
@@ -91,15 +102,12 @@ const Hero = () => (
       @media (prefers-reduced-motion: reduce) { .animate-scroll-marquee { animation-play-state: paused; } }
     `}</style>
 
+    {/* HERO SECTION */}
     <section className="relative min-h-[720px] overflow-hidden border-b border-white/10">
       <EnterpriseBackground />
 
-      {/* FIX APPLIED HERE: Changed pt-10 to pt-36 and lg:pt-12 to lg:pt-48 to push content below the Navbar */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 pt-24 text-center sm:px-6 lg:pt-36">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 pt-20 text-center sm:px-6 lg:pt-30">
         <motion.div initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.12 } } }}>
-          <motion.div variants={fadeUp} transition={{ duration: 0.55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-200 shadow-sm backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-300" /> Enterprise technology partner
-          </motion.div>
           <motion.h1 variants={fadeUp} transition={{ duration: 0.65 }} className="mx-auto max-w-5xl text-5xl font-semibold leading-[1.03] tracking-[-0.05em] text-white md:text-6xl lg:text-[5.4rem]">
             Innovation doesn't wait.<br /> Neither does <span className="text-sky-300">Skora.</span>
           </motion.h1>
@@ -112,7 +120,6 @@ const Hero = () => (
           </motion.div>
         </motion.div>
 
-        {/* Original profile-card concept retained, now using a quieter, consistent glass treatment. */}
         <div className="mt-14 w-full overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex min-w-max items-stretch justify-center gap-3 px-2 lg:min-w-0 lg:flex-wrap">
             {profileCards.map((card, index) => (
@@ -128,6 +135,7 @@ const Hero = () => (
       </div>
     </section>
 
+    {/* CAPABILITIES SECTION */}
     <section className="bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={fadeUp} transition={{ duration: 0.55 }} className="mb-12 max-w-xl">
@@ -151,6 +159,70 @@ const Hero = () => (
       </div>
     </section>
 
+    {/* ========================================= */}
+    {/* CRED-STYLE: FEEL THE MARKET ICE CUBES     */}
+    {/* ========================================= */}
+    <section className="relative h-[800px] w-full overflow-hidden bg-[#030914] flex items-center justify-center border-t border-slate-800">
+      
+      {/* Deep Space Background Glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,42,92,.6)_0%,rgba(3,9,20,1)_80%)] pointer-events-none"></div>
+
+      {/* The Gravity-Dropping Ice Cubes */}
+      <div className="absolute inset-0 pointer-events-none hidden md:block">
+        {iceCubes.map((cube) => (
+          <motion.div
+            key={cube.name}
+            animate={{
+              y: ["-100vh", `${Math.random() * 20 - 10}vh`, `${Math.random() * 30 + 10}vh`, "100vh"],
+              rotate: [0, Math.random() * 20 - 10, Math.random() * -20 + 10, Math.random() * 45],
+              opacity: [0, 1, 1, 0]
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: cube.delay,
+              times: [0, 0.15, 0.85, 1] 
+            }}
+            className={`absolute ${cube.size} flex items-center justify-center rounded-3xl bg-gradient-to-br from-sky-200/40 via-sky-400/10 to-white/5 border border-white/40 shadow-[inset_0_4px_20px_rgba(255,255,255,0.3),_0_15px_35px_rgba(0,0,0,0.5)] backdrop-blur-md pointer-events-auto cursor-pointer`}
+            style={{ left: cube.left }}
+            whileHover={{ scale: 1.1, zIndex: 50, transition: { duration: 0.2 } }}
+          >
+            {cube.icon}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Centered Slogan Content */}
+      <div className="relative z-10 mx-auto max-w-5xl px-4 text-center pointer-events-none">
+        <motion.h2
+          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-[3.5rem] font-extrabold tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.95]"
+        >
+          feel the market <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-200 via-blue-400 to-indigo-500">in your favour.</span>
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="mx-auto mt-8 max-w-2xl text-lg font-medium leading-relaxed text-slate-300"
+        >
+          Dominate every channel. Our engineered digital strategies align your enterprise with the platforms that drive absolute, quantifiable scale.
+        </motion.p>
+      </div>
+    </section>
+
+    {/* ========================================= */}
+    {/* PREMIUM 3D LAPTOP SLIDER SECTION          */}
+    {/* ========================================= */}
+    <LaptopSlider />
+
+    {/* TESTIMONIALS SECTION */}
     <section className="relative overflow-hidden border-t border-slate-200 bg-[#f8fbff] py-28">
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.25]" style={{ backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
       <motion.div aria-hidden="true" animate={{ x: [0, 40, 0], y: [0, -25, 0] }} transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }} className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-blue-200/30 blur-[100px]" />

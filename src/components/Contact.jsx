@@ -66,7 +66,7 @@ const Contact = () => {
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-cyan-400"><MapPin size={20} /></div>
                   <div>
                     <h4 className="text-sm font-semibold text-slate-300 mb-1">Global Headquarters</h4>
-                    <p className="text-lg font-bold text-white">Gorakhpur, Uttar Pradesh, India</p>
+                    <p className="text-lg font-bold text-white">Greater Noida, Uttar Pradesh, India</p>
                   </div>
                 </div>
               </motion.div>
